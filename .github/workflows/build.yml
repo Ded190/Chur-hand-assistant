@@ -35,10 +35,13 @@ jobs:
             ~/.android
             ~/.buildozer
           key: chur-apk-signing-v1
-
       - name: Install buildozer
         run: |
-          export PIP_CONSTRAINT="pip<26"
+          echo "pip<26" > /tmp/pin-constraints.txt
+          export PIP_CONSTRAINT=/tmp/pin-constraints.txt
+          pip install --upgrade pip "pip<26"
+          pip install cython==0.29.36 buildozer
+          buildozer --version
           pip install --upgrade pip "pip<26" cython==0.29.36 buildozer
           buildozer --version
 
@@ -61,7 +64,20 @@ jobs:
         with:
           name: chur-apk
           path: bin/*.apk
-
       - name: Log tail on failure
         if: failure()
+        run: |
+          tail -n 400 buildozer.log || true
+          tail -n 200 $HOME/.buildozer/android/platform/build-*/buildozer.log || true
+
+      - name: Save build log artifact
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chur-build-log
+          path: |
+            buildozer.log
+            .buildozer/**/*.log
+          if-no-files-found: ignore
+
         run: tail -n 400 buildozer.log || true
