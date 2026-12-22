@@ -4,6 +4,7 @@ package.name = chur
 package.domain = org.ded190
 source.dir = .
 source.include_exts = py
+source.exclude_dirs = scripts,tests,.github
 version = 0.1
 requirements = python3,kivy
 orientation = portrait
