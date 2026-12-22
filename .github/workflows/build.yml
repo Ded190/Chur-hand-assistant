@@ -12,7 +12,6 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GIT_DEFAULT_HASH: sha256
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -35,14 +34,13 @@ jobs:
             ~/.android
             ~/.buildozer
           key: chur-apk-signing-v1
+
       - name: Install buildozer
         run: |
           echo "pip<26" > /tmp/pin-constraints.txt
           export PIP_CONSTRAINT=/tmp/pin-constraints.txt
           pip install --upgrade pip "pip<26"
           pip install cython==0.29.36 buildozer
-          buildozer --version
-          pip install --upgrade pip "pip<26" cython==0.29.36 buildozer
           buildozer --version
 
       - name: Auto-bump version
@@ -64,6 +62,7 @@ jobs:
         with:
           name: chur-apk
           path: bin/*.apk
+
       - name: Log tail on failure
         if: failure()
         run: |
@@ -79,5 +78,3 @@ jobs:
             buildozer.log
             .buildozer/**/*.log
           if-no-files-found: ignore
-
-        run: tail -n 400 buildozer.log || true
