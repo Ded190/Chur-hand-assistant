@@ -1,6 +1,7 @@
 name: build-chur-apk
 
 on:
+  workflow_dispatch:
   push:
     branches: [ main ]
 
@@ -44,7 +45,6 @@ jobs:
           python3 scripts/patch_buildozer.py
           buildozer --version
 
-
       - name: Auto-bump version
         run: python3 scripts/bump_version.py
 
@@ -56,12 +56,11 @@ jobs:
           git commit -m "Bump version [skip ci]" || echo "nothing to commit"
           git push
 
-      -      - name: Build APK
+      - name: Build APK
         run: |
           echo "pip<26" > /tmp/pin-constraints.txt
           export PIP_CONSTRAINT=/tmp/pin-constraints.txt
           yes | buildozer -v android debug > build.log 2>&1
-
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
@@ -69,13 +68,13 @@ jobs:
           name: chur-apk
           path: bin/*.apk
 
-            - name: Log tail on failure
+      - name: Log tail on failure
         if: failure()
         run: |
           echo "===== ПОСЛЕДНИЕ 400 СТРОК ЛОГА СБОРКИ ====="
           tail -n 400 build.log
 
-         - name: Save build log artifact
+      - name: Save build log artifact
         if: failure()
         uses: actions/upload-artifact@v4
         with:
