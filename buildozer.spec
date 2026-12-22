@@ -21,3 +21,4 @@ p4a.commit = 9562d1b
 [buildozer]
 log_level = 2
 warn_on_root = 1
+
