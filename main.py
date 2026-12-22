@@ -6,7 +6,7 @@
 import os
 import threading
 
-APP_VERSION = "0.1"
+APP_VERSION = "0.2"
 
 
 from kivy.app import App
